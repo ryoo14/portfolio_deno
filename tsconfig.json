@@ -15,7 +15,7 @@
     "verbatimModuleSyntax": true,
     "rewriteRelativeImportExtensions": true,
     "rootDir": ".",
-    "outDir": "dist"
+    "outDir": ".build"
   },
   "include": ["*.ts", "*.tsx", "scripts/*.ts"]
 }

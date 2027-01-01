@@ -165,26 +165,34 @@ settings:
 importers:
 
   .:
-    dependencies:
-      '@hono/node-server':
-        specifier: 2.1.13
-        version: 2.1.13(hono@5.0.3)
-      gray-matter:
-        specifier: 4.0.3
-        version: 4.0.3
-      hono:
-        specifier: 5.0.3
-        version: 5.0.3
-      marked:
-        specifier: 18.4.2
-        version: 18.4.2
     devDependencies:
+      '@fontsource/quicksand':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@highlightjs/cdn-assets':
+        specifier: 11.13.0
+        version: 11.13.0
+      '@tabler/icons-webfont':
+        specifier: 3.59.0
+        version: 3.59.0
       '@tailwindcss/cli':
         specifier: 4.3.5
         version: 4.3.5
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
+      gray-matter:
+        specifier: 4.0.3
+        version: 4.0.3
+      hono:
+        specifier: 5.0.3
+        version: 5.0.3
+      htmx.org:
+        specifier: 2.0.11
+        version: 2.0.11
+      marked:
+        specifier: 18.4.2
+        version: 18.4.2
       tailwindcss:
         specifier: 4.3.5
         version: 4.3.5
@@ -194,11 +202,12 @@ importers:
 
 packages:
 
-  '@hono/node-server@2.1.13':
-    resolution: {integrity: sha512-/GunSCimhJKMmv3jREzs5qk1DlWxjETtyxlqsQBSEsG7LUUeVpD2VEwrDsCqU4jdedRodnhJpOHW/64iugnQiw==}
-    engines: {node: '>=20'}
-    peerDependencies:
-      hono: ^4 || ^5.0.0-0
+  '@fontsource/quicksand@5.3.1':
+    resolution: {integrity: sha512-F8a4vSpx7CSpdvo/mMDs8cw3fki45Na0/SuEM8nctk2vz2Q1DtrYCZW9lnEONMD4AL8Kbfd29Q2zSnJ4VTlDRg==}
+
+  '@highlightjs/cdn-assets@11.13.0':
+    resolution: {integrity: sha512-MLjGCvvXhQmBPuCFA0UWl7FGwL8mAsHASG6XJ2PdEq2ZGy/bVwEZRejnUIWzvfbtxUFR0ULNYU0jaw6pHjYJPg==}
+    engines: {node: '>=20.0.0'}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -297,6 +306,12 @@ packages:
   '@parcel/watcher@2.6.0':
     resolution: {integrity: sha512-7FNeNl8NCE7aINx7WXiKQrPYZWC/hvrTsmk6zmxbI7LTXE7hVek/n8AfVgpe2y82zl3w0HvCHN0bVKMBoJcC0w==}
     engines: {node: '>= 10.0.0'}
+
+  '@tabler/icons-webfont@3.59.0':
+    resolution: {integrity: sha512-gBiv4k9FM1BREUFQLR89l+bBD+nfKpRv+mJBlW8GZoSyBZfDWvxLLBjfbaQTsyPVa5IgBjZSYgD8tHS49eOXaQ==}
+
+  '@tabler/icons@3.59.0':
+    resolution: {integrity: sha512-NKtHK6GgS2Q6ZwG7PuWyW4omrB57EgxfU202OM6SH6HYff176egrf9k990Q9Ccz7FODPfEMMaA+iPqN6jNiM+w==}
 
   '@tailwindcss/cli@4.3.5':
     resolution: {integrity: sha512-+evrrLZEgNPDXgdIxD6Zfc23WhSYZQeGwniO5u9M4zC92kbEtIjKd8l2QWeO7du8kl4gF8z7YArnUGHG4y2Jzg==}
@@ -550,6 +565,9 @@ packages:
     resolution: {integrity: sha512-2xMH6gh8+aX9cAOtx+IflNZIwEHP5tvs7ENACWW07kyAIAdSqKl3XkfcTvZLfIgmAuPvhOSVcCW6toMOMpHANw==}
     engines: {node: '>=22.12.0'}
 
+  htmx.org@2.0.11:
+    resolution: {integrity: sha512-Thx/WtpeOQqSrqBCw/A1cwGJGg4UrVa3+sW0GmrM3p4gJgO89ecH4qtbnyzDDWFvBTqjnIMCgELTNt636dtamA==}
+
   is-extendable@0.1.1:
     resolution: {integrity: sha512-5BMULNob1vgFX6EjQw5izWDxrecWK9AM72rugNr0TFldMOi0fj6Jk+zeKIt0xGj4cEfQIJth4w3OKWOJ4f+AFw==}
     engines: {node: '>=0.10.0'}
@@ -702,9 +720,9 @@ packages:
 
 snapshots:
 
-  '@hono/node-server@2.1.13(hono@5.0.3)':
-    dependencies:
-      hono: 5.0.3
+  '@fontsource/quicksand@5.3.1': {}
+
+  '@highlightjs/cdn-assets@11.13.0': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -780,6 +798,12 @@ snapshots:
       '@parcel/watcher-linux-x64-musl': 2.6.0
       '@parcel/watcher-win32-arm64': 2.6.0
       '@parcel/watcher-win32-x64': 2.6.0
+
+  '@tabler/icons-webfont@3.59.0':
+    dependencies:
+      '@tabler/icons': 3.59.0
+
+  '@tabler/icons@3.59.0': {}
 
   '@tailwindcss/cli@4.3.5':
     dependencies:
@@ -946,6 +970,8 @@ snapshots:
       strip-bom-string: 1.0.0
 
   hono@5.0.3: {}
+
+  htmx.org@2.0.11: {}
 
   is-extendable@0.1.1: {}
 

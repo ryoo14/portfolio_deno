@@ -1,7 +1,6 @@
-import { readFileSync } from "node:fs"
-import { html } from "hono/html"
 import type { Child } from "hono/jsx"
 import type { Contents } from "./contents.ts"
+import type { Post } from "./posts.ts"
 
 export interface OGP {
   title: string
@@ -16,12 +15,14 @@ interface HomeProps {
   children?: Child
 }
 
-interface BlogEntryProps {
-  title: string
-  date: string
-  tags: string[]
-  content: { __html: string }
-}
+// Swap only the main content of the fetched page. Without JavaScript these are plain links.
+const navigate = (path: string) => ({
+  href: path,
+  "hx-get": path,
+  "hx-target": "#main-content",
+  "hx-select": "#main-content > *",
+  "hx-push-url": "true",
+})
 
 export const Home = (props: HomeProps) => {
   return (
@@ -36,21 +37,17 @@ export const Home = (props: HomeProps) => {
         <meta property="og:type" content={props.ogp.type} />
         <meta property="og:url" content={props.ogp.url} />
         <meta property="og:image" content={props.ogp.image} />
+        {/* Everything except GA is served from our own origin: see vendor in build.ts */}
+        <meta name="htmx-config" content='{"includeIndicatorStyles":false,"allowEval":false,"refreshOnHistoryMiss":true}' />
+        <link rel="stylesheet" href="/vendor/quicksand/400.css" />
         <link rel="stylesheet" href="/styles/main.css" />
         <link rel="stylesheet" href="/styles/tailwind.css" />
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.59.0/dist/tabler-icons.min.css" />
+        <link rel="stylesheet" href="/vendor/tabler-icons/tabler-icons.min.css" />
+        <link rel="stylesheet" href="/vendor/highlight/onedark.css" />
         <link rel="icon" href="/static/portfoliop.svg" type="image/svg+xml" />
-        <link rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@11.9.0/styles/base16/onedark.css" />
-        <script src="https://unpkg.com/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
-        <script src="https://unpkg.com/@highlightjs/cdn-assets@11.9.0/languages/vim.min.js"></script>
-
-        <script>{html`hljs.highlightAll();`}</script>
-        <script
-          src="https://unpkg.com/htmx.org@2.0.4"
-          integrity="sha384-HGfztofotfshcF7+8n44JQL2oJmowVChPTg48S+jvZoztPfvwD79OC/LTtG6dMp+"
-          crossorigin="anonymous"
-        >
-        </script>
+        <script src="/vendor/highlight/highlight.min.js"></script>
+        <script src="/vendor/highlight/vim.min.js"></script>
+        <script src="/vendor/htmx.min.js"></script>
       </head>
       <body>
         <div class="container flex flex-col justify-start items-center w-full lg:flex-row lg:block mt-0 lg:mt-20">
@@ -70,13 +67,7 @@ const GA = () => {
   return (
     <>
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-YDCV8JG18H"></script>
-      <script>{html`
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'G-YDCV8JG18H');
-      `}</script>
+      <script src="/static/ga.js"></script>
     </>
   )
 }
@@ -86,16 +77,16 @@ const SideBar = () => {
     <div class="sidebar flex flex-row justify-between items-center lg:backdrop-blur-sm lg:fixed lg:top-20 z-10 w-11/12 h-16 sm:w-11/12 sm:h-20 lg:h-28 lg:flex-col lg:left-16 lg:w-24">
       <object data="/static/ryoop.svg" class="h-12 lg:mb-20" />
       <div class="links flex flex-row w-4/6 sm:w-3/6 lg:w-24 justify-between items-center lg:flex-col">
-        <a href="/about" hx-get="/about" hx-target="#main-content" hx-push-url="true" class="sidebar-link hover:text-rorange lg:mb-10" data-target="about">
+        <a {...navigate("/about")} class="sidebar-link hover:text-rorange lg:mb-10" data-target="about">
           About
         </a>
-        <a href="/works" hx-get="/works" hx-target="#main-content" hx-push-url="true" class="sidebar-link hover:text-rorange lg:mb-10" data-target="work">
+        <a {...navigate("/works")} class="sidebar-link hover:text-rorange lg:mb-10" data-target="work">
           Works
         </a>
-        <a href="/uses" hx-get="/uses" hx-target="#main-content" hx-push-url="true" class="sidebar-link hover:text-rorange lg:mb-10" data-target="use">
+        <a {...navigate("/uses")} class="sidebar-link hover:text-rorange lg:mb-10" data-target="use">
           Uses
         </a>
-        <a href="/blog" hx-get="/blog" hx-target="#main-content" hx-push-url="true" class="sidebar-link hover:text-rorange lg:mb-10" data-target="blog">
+        <a {...navigate("/blog")} class="sidebar-link hover:text-rorange lg:mb-10" data-target="blog">
           Blog
         </a>
       </div>
@@ -105,7 +96,7 @@ const SideBar = () => {
 
 export const About = () => {
   return (
-    <div id="about" class="fade-in grid-cols-1 w-full break-words" style="display: grid;">
+    <div id="about" class="fade-in grid grid-cols-1 w-full break-words">
       <div class="flex h-12 items-center mb-6">
         <h2 class="text-2xl mr-2">I'm ryoo.</h2>
       </div>
@@ -124,7 +115,7 @@ export const About = () => {
 
 export const ContentTemplate = (props: Contents) => {
   return (
-    <div id={props.type} class="fade-in grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8 2xl:grid-cols-4 2xl:gap-10" style="display: grid">
+    <div id={props.type} class="fade-in grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8 2xl:grid-cols-4 2xl:gap-10">
       {props.contents.map((content) => (
         <div class="content transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-lg">
           <a href={content.url} target="_blanck" rel="noopener noreferrer">
@@ -140,21 +131,25 @@ export const ContentTemplate = (props: Contents) => {
   )
 }
 
-export const Blog = () => {
-  const blogEntries = readFileSync("./summary.html", "utf8")
+export const Blog = (props: { posts: Post[] }) => {
   return (
-    <div id="blog" class="fade-in w-full break-words" style="display: grid;">
+    <div id="blog" class="fade-in grid w-full break-words">
       <div class="flex h-12 items-center mb-6">
         <h2 class="text-2xl mr-2">Blog</h2>
       </div>
       <div id="blog-list" class="text-base">
-        <div dangerouslySetInnerHTML={{ __html: blogEntries }} />
+        {props.posts.map((post) => (
+          <a {...navigate(`/blog/${post.slug}`)} class="flex flex-row mb-8 items-baseline hover:text-rorange">
+            <p class="mr-8 min-w-[100px]">{post.date}</p>
+            <p>{post.title}</p>
+          </a>
+        ))}
       </div>
     </div>
   )
 }
 
-export const BlogEntry = (props: BlogEntryProps) => {
+export const BlogEntry = (props: Post) => {
   return (
     <div id="blog-entry" class="fade-in lg:w-3/5">
       <div class="front-matter mb-4">
@@ -162,12 +157,17 @@ export const BlogEntry = (props: BlogEntryProps) => {
         <div class="text-sm">{props.date}</div>
         <div class="text-sm">{props.tags}</div>
       </div>
-      <div dangerouslySetInnerHTML={props.content} />
+      <div dangerouslySetInnerHTML={{ __html: props.html }} />
     </div>
   )
 }
 
+export const NotFound = () => {
+  return <div class="fade-in">Not Found</div>
+}
+
 export const Footer = () => {
+  // main.js keeps the year current between builds
   const year = new Date().getFullYear()
   return (
     <div class="footer flex justify-between items-center w-10/12 h-16 lg:flex-col lg:left-16 sm:w-11/12 lg:w-24 lg:top-[550px] lg:fixed lg:z-10">
@@ -188,7 +188,7 @@ export const Footer = () => {
           <i class="ti ti-code hover:text-rblue" />
         </a>
       </div>
-      <div class="copyright flex flex-row">© {year} ryoo</div>
+      <div class="copyright flex flex-row"><p>© <span id="copyright-year">{year}</span> ryoo</p></div>
     </div>
   )
 }
