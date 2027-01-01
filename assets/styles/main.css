@@ -45,21 +45,6 @@ html, body {
   text-decoration-color: #3aafb9;
 }
 
-/* dotted underline for link and button in blueskye comment section */
-#bsky-link a, 
-#show-more {
-  text-decoration: underline;
-  text-decoration-style: dotted;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 3px;
-  text-decoration-color: #3aafb9;
-}
-
-#bsky-link a:hover,
-#show-more:hover {
-  color: #3aafb9;
-}
-
 p > code {
   background-color: #3C4043;
   color: #fffcf9;

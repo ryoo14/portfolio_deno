@@ -16,12 +16,9 @@ export const Home = (props) => {
         <meta property="og:image" content={props.ogp.image} />
         <link rel="stylesheet" href="/styles/main.css" />
         <link rel="stylesheet" href="/styles/tailwind.css" />
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.59.0/dist/tabler-icons.min.css" />
         <link rel="icon" href="/static/portfoliop.svg" type="image/svg+xml" />
         <link rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@11.9.0/styles/base16/onedark.css" />
-        <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-        <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
-        <script type="module" src="/static/bskycomments.js" />
         <script src="https://unpkg.com/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
         <script src="https://unpkg.com/@highlightjs/cdn-assets@11.9.0/languages/vim.min.js"></script>
 
@@ -144,7 +141,6 @@ export const BlogEntry = (props) => {
         <div class="text-sm">{props.tags}</div>
       </div>
       <div dangerouslySetInnerHTML={props.content} />
-      {props.bskyUrl && <bsky-comments post-https-url={props.bskyUrl} />}
     </div>
   )
 }
