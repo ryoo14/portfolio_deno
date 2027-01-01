@@ -8,7 +8,6 @@ type FrontMatter = {
   title: string
   publish_date: Date
   tags: string[]
-  bsky_url?: string
   draft?: boolean
 }
 

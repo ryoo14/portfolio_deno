@@ -79,7 +79,6 @@ app.get("/blog/:path", (c) => {
   const blogTitle = frontMatter.title
   const blogDate = new Date(frontMatter.publish_date).toISOString().split("T")[0]
   const blogTags = frontMatter.tags
-  const blogBskyUrl = frontMatter.bsky_url
 
   // Get the content data
   const contentMd = blogObject.content
@@ -91,7 +90,6 @@ app.get("/blog/:path", (c) => {
     date: blogDate,
     tags: blogTags,
     content: innerHtml,
-    bskyUrl: blogBskyUrl,
   }
 
   return renderWithTitle(c, `${blogTitle} | ryoo.cc`, <BlogEntry {...blogEntry} />,
