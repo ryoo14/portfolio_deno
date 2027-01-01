@@ -15,6 +15,8 @@ strictDepBuilds: true
 allowBuilds:
   # ビルド済みバイナリが別パッケージで入るので実行不要
   "@parcel/watcher": false
+  esbuild: false
+  workerd: false
 
 # インストール時にlockfileの中身も上のルールで検証する
 trustLockfile: false

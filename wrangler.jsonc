@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "compatibility_date": "2026-12-16",
+  // No "main": only static files are deployed, no code runs on the server
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // https://portfolio.<account>.workers.dev, used to check the site before the switch
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false
+}
