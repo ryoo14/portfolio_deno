@@ -3,7 +3,6 @@ dist
 .wrangler
 .dev.vars
 
-# Change them to your taste:
+# pnpmだけを使う。pnpm-lock.yamlは必ずコミットする
 package-lock.json
 yarn.lock
-pnpm-lock.yaml

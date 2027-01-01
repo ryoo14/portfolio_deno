@@ -1,20 +1,16 @@
-import { Context, Hono } from "@hono/hono"
-import { serveStatic } from "@hono/hono/deno"
+import { existsSync, readFileSync } from "node:fs"
+import { serve } from "@hono/node-server"
+import { serveStatic } from "@hono/node-server/serve-static"
+import { type Context, Hono } from "hono"
+import type { Child } from "hono/jsx"
 import { use, work } from "./contents.ts"
 import matter from "gray-matter"
 import { marked } from "marked"
-import { About, Blog, BlogEntry, ContentTemplate, Home } from "./components.tsx"
+import { About, Blog, BlogEntry, ContentTemplate, Home, type OGP } from "./components.tsx"
 
 const app = new Hono()
 
-interface OGP {
-  title: string
-  type: "website" | "article"
-  image: string
-  url: string
-}
-
-function renderWithTitle(c: Context, pageTitle: string, component) {
+function renderWithTitle(c: Context, pageTitle: string, component: Child, status: 200 | 404 = 200) {
   // set ogp metadat
   const type = c.req.path.startsWith("/blog/") ? "article" : "website"
   const ogp: OGP = {
@@ -27,23 +23,19 @@ function renderWithTitle(c: Context, pageTitle: string, component) {
   const isPartial = c.req.header("HX-Request") === "true"
   if (isPartial) {
     c.header("Page-Title", encodeURIComponent(pageTitle))
-    return c.html(component)
+    return c.html(<>{component}</>, status)
   } else {
     return c.html(
       <Home pageTitle={pageTitle} ogp={ogp}>
         {component}
       </Home>,
+      status,
     )
   }
 }
 
 app.notFound((c) => {
-  return c.html(
-    <Home>
-      <div class="fade-in">Not Found</div>
-    </Home>,
-    404,
-  )
+  return renderWithTitle(c, "Not Found | ryoo.cc", <div class="fade-in">Not Found</div>, 404)
 })
 
 app.get("/", (c) => {
@@ -69,7 +61,13 @@ app.get("/blog", (c) => {
 app.get("/blog/:path", (c) => {
   // Get the blog file path from the URL
   const blogFile = c.req.param("path")
-  const blogData = Deno.readTextFileSync(`./posts/${blogFile}.md`)
+  const blogPath = `./posts/${blogFile}.md`
+
+  // Reject anything but a plain file name so that requests cannot escape ./posts
+  if (!/^[\w-]+$/.test(blogFile) || !existsSync(blogPath)) {
+    return c.notFound()
+  }
+  const blogData = readFileSync(blogPath, "utf8")
 
   // Parse the blog file
   const blogObject = matter(blogData)
@@ -77,12 +75,12 @@ app.get("/blog/:path", (c) => {
   // Get the front matter data
   const frontMatter = blogObject.data
   const blogTitle = frontMatter.title
-  const blogDate = new Date(frontMatter.publish_date).toISOString().split("T")[0]
+  const blogDate = new Date(frontMatter.publish_date).toISOString().slice(0, 10)
   const blogTags = frontMatter.tags
 
   // Get the content data
   const contentMd = blogObject.content
-  const contentHtml = marked(contentMd) as string
+  const contentHtml = marked.parse(contentMd, { async: false })
   const innerHtml = { __html: contentHtml }
 
   const blogEntry = {
@@ -99,4 +97,8 @@ app.get("/blog/:path", (c) => {
 app.get("/styles/*", serveStatic({ root: "./assets" }))
 app.get("/static/*", serveStatic({ root: "./assets" }))
 
-Deno.serve(app.fetch)
+// Usage: node dist/main.js [port]
+const port = Number(process.argv[2] ?? 8000)
+serve({ fetch: app.fetch, hostname: "127.0.0.1", port }, (info) => {
+  console.log(`Listening on http://localhost:${info.port}/`)
+})

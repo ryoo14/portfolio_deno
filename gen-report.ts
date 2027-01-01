@@ -1,20 +1,18 @@
+import { spawnSync } from "node:child_process"
+
 const date = new Date()
 const yearNumber = date.getFullYear()
-const monthString = date.toLocaleString('en-US', { month: 'short' })
+const monthString = date.toLocaleString("en-US", { month: "short" })
 const branchName = `monthly-report_${monthString}_${yearNumber}`
-if (branchName.length !== 23) Deno.exit(1)
+if (branchName.length !== 23) process.exit(1)
 
-const cmd = new Deno.Command('git', {
-  args: ['switch', '-c', branchName]
-})
+const { status, stdout, stderr } = spawnSync("git", ["switch", "-c", branchName], { encoding: "utf8" })
 
-const { code, stdout, stderr } = await cmd.output()
-
-if (code === 0) {
-  console.log('success')
+if (status === 0) {
+  console.log("success")
   console.log(stdout)
-  console.log(new TextDecoder().decode(stdout))
 } else {
-  console.log('fail')
-  console.log(new TextDecoder().decode(stderr))
+  console.log("fail")
+  console.log(stderr)
+  process.exit(1)
 }

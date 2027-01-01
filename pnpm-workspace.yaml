@@ -1,0 +1,26 @@
+# サプライチェーン攻撃対策。緩める場合はPRで理由を残すこと。
+
+# 公開から14日(分単位)経っていないバージョンは入れない
+minimumReleaseAge: 20160
+minimumReleaseAgeStrict: true
+
+# 以前のバージョンより公開元の信頼度が下がったパッケージは入れない
+trustPolicy: no-downgrade
+
+# 推移的依存がgitやtarball URLを参照するのを禁止する
+blockExoticSubdeps: true
+
+# 依存パッケージのインストールスクリプトは、ここでtrueにしたものだけ実行する
+strictDepBuilds: true
+allowBuilds:
+  # ビルド済みバイナリが別パッケージで入るので実行不要
+  "@parcel/watcher": false
+
+# インストール時にlockfileの中身も上のルールで検証する
+trustLockfile: false
+
+# package.jsonには範囲指定ではなく固定バージョンで書く
+savePrefix: ""
+
+# package.jsonのenginesに合わないNodeではインストールさせない
+engineStrict: true

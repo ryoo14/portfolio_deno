@@ -1,7 +1,29 @@
-import { Contents } from "./contents.ts"
-import { html } from "@hono/hono/html"
+import { readFileSync } from "node:fs"
+import { html } from "hono/html"
+import type { Child } from "hono/jsx"
+import type { Contents } from "./contents.ts"
 
-export const Home = (props) => {
+export interface OGP {
+  title: string
+  type: "website" | "article"
+  image: string
+  url: string
+}
+
+interface HomeProps {
+  pageTitle: string
+  ogp: OGP
+  children?: Child
+}
+
+interface BlogEntryProps {
+  title: string
+  date: string
+  tags: string[]
+  content: { __html: string }
+}
+
+export const Home = (props: HomeProps) => {
   return (
     <html>
       <head>
@@ -119,7 +141,7 @@ export const ContentTemplate = (props: Contents) => {
 }
 
 export const Blog = () => {
-  const blogEntries = Deno.readTextFileSync("./summary.html")
+  const blogEntries = readFileSync("./summary.html", "utf8")
   return (
     <div id="blog" class="fade-in w-full break-words" style="display: grid;">
       <div class="flex h-12 items-center mb-6">
@@ -132,7 +154,7 @@ export const Blog = () => {
   )
 }
 
-export const BlogEntry = (props) => {
+export const BlogEntry = (props: BlogEntryProps) => {
   return (
     <div id="blog-entry" class="fade-in lg:w-3/5">
       <div class="front-matter mb-4">
