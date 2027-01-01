@@ -1,7 +1,8 @@
+import { readdirSync, readFileSync, writeFileSync } from "node:fs"
 import matter from "gray-matter"
 
-// get file list in the posts directory in Deno
-const posts = Deno.readDirSync("./posts")
+// get file list in the posts directory
+const posts = readdirSync("./posts").filter((name) => name.endsWith(".md"))
 
 type FrontMatter = {
   name: string
@@ -14,10 +15,9 @@ type FrontMatter = {
 // get the content of each file
 const postsContent: FrontMatter[] = []
 
-posts.forEach((post) => {
-  const content = Deno.readTextFileSync(`./posts/${post.name}`)
+posts.forEach((name) => {
+  const content = readFileSync(`./posts/${name}`, "utf8")
   const data = matter(content).data
-  const name = post.name
   const title = data.title
   const publish_date = new Date(data.publish_date)
   const tags = data.tags
@@ -31,7 +31,10 @@ posts.forEach((post) => {
   })
 })
 
-const postsSortedContent: FrontMatter[] = postsContent.sort((a, b) => b.publish_date.getTime() - a.publish_date.getTime())
+const postsSortedContent: FrontMatter[] = postsContent.sort((a, b) =>
+  // Same-day posts fall back to the file name so the order does not depend on the file system
+  b.publish_date.getTime() - a.publish_date.getTime() || (a.name < b.name ? 1 : -1)
+)
 let html = ""
 postsSortedContent.forEach((post) => {
   if (!post.draft) {
@@ -45,4 +48,4 @@ postsSortedContent.forEach((post) => {
   }
 })
 
-Deno.writeTextFileSync("./summary.html", html)
+writeFileSync("./summary.html", html)

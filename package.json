@@ -1,0 +1,31 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.11.2",
+  "engines": {
+    "node": ">=26.15.0 <27"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.ts",
+    "build": "pnpm run summary && pnpm run css && pnpm run compile",
+    "compile": "tsc -p tsconfig.build.json",
+    "css": "tailwindcss -i input.css -o assets/styles/tailwind.css",
+    "start": "node dist/main.js",
+    "summary": "node summary.ts",
+    "gen-report": "node gen-report.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.13",
+    "gray-matter": "4.0.3",
+    "hono": "5.0.3",
+    "marked": "18.4.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "@types/node": "26.6.12",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2"
+  }
+}
