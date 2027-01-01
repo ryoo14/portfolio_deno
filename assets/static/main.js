@@ -17,58 +17,28 @@ function setColor() {
 setColor()
 window.matchMedia("(prefers-color-scheme: dark)").addListener(setColor)
 
-document.addEventListener("DOMContentLoaded", () => {
-  setTimeout(() => {
-    document.querySelector(".fade-in").classList.add("visible")
-  }, 10)
-})
+document.getElementById("copyright-year").textContent = new Date().getFullYear()
 
-// fade in effect and set title when the page is loaded with htmx
-document.addEventListener("htmx:afterSwap", (evt) => {
-  // set the page title
-  const xhr = evt.detail.xhr
-  const pageTitle = xhr.getResponseHeader("Page-Title")
-  if (pageTitle) {
-    document.title = decodeURIComponent(pageTitle)
-  }
-  // reset scroll position
-  window.scrollTo(0, 0)
-  // rerun highlight.js
+// highlight code blocks and fade in the current content
+function showContent(delay) {
   hljs.highlightAll()
   const fadeInElement = document.querySelector(".fade-in")
   if (fadeInElement) {
     fadeInElement.classList.remove("visible")
     setTimeout(() => {
       fadeInElement.classList.add("visible")
-    }, 50)
+    }, delay)
   }
-})
-//document.addEventListener("htmx:afterSwap", () => {
-//  setTimeout(() => {
-//    document.querySelector(".fade-in").classList.add("visible")
-//  }, 10);
-//})
+}
 
-//window.addEventListener('DOMContentLoaded', () => {
-//  const about = document.getElementById("about");
-//  about.classList.add("visible");
-//});
-//
-//document.querySelectorAll('.sidebar-link').forEach(link => {
-//  link.addEventListener('click', function (e) {
-//    e.preventDefault();
-//
-//    document.querySelectorAll('.ccc').forEach(c => {
-//      c.style.display = "none";
-//      c.classList.remove("visible");
-//    });
-//
-//    const targetId = this.getAttribute("data-target");
-//    const targetContent = document.getElementById(targetId);
-//    targetContent.style.display = "grid";
-//
-//    setTimeout(() => {
-//      targetContent.classList.add("visible");
-//    }, 10);
-//  });
-//});
+document.addEventListener("DOMContentLoaded", () => showContent(10))
+
+// when a page is loaded with htmx (htmx itself updates the page title)
+document.addEventListener("htmx:afterSwap", () => {
+  // reset scroll position
+  window.scrollTo(0, 0)
+  showContent(50)
+})
+
+// when the browser goes back or forward
+document.addEventListener("htmx:historyRestore", () => showContent(10))

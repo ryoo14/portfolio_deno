@@ -8,23 +8,23 @@
   },
   "scripts": {
     "dev": "node scripts/dev.ts",
-    "build": "pnpm run summary && pnpm run css && pnpm run compile",
+    "build": "pnpm run compile && pnpm run css && node .build/build.js",
     "compile": "tsc -p tsconfig.build.json",
-    "css": "tailwindcss -i input.css -o assets/styles/tailwind.css",
-    "start": "node dist/main.js",
-    "summary": "node summary.ts",
+    "css": "tailwindcss -i input.css -o .build/tailwind.css",
+    "start": "node .build/serve.js",
     "gen-report": "node gen-report.ts",
     "typecheck": "tsc --noEmit"
   },
-  "dependencies": {
-    "@hono/node-server": "2.1.13",
-    "gray-matter": "4.0.3",
-    "hono": "5.0.3",
-    "marked": "18.4.2"
-  },
   "devDependencies": {
+    "@fontsource/quicksand": "5.3.1",
+    "@highlightjs/cdn-assets": "11.13.0",
+    "@tabler/icons-webfont": "3.59.0",
     "@tailwindcss/cli": "4.3.5",
     "@types/node": "26.6.12",
+    "gray-matter": "4.0.3",
+    "hono": "5.0.3",
+    "htmx.org": "2.0.11",
+    "marked": "18.4.2",
     "tailwindcss": "4.3.5",
     "typescript": "7.1.2"
   }
