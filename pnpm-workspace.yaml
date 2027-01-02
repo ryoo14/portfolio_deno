@@ -15,6 +15,8 @@ strictDepBuilds: true
 allowBuilds:
   # ビルド済みバイナリが別パッケージで入るので実行不要
   "@parcel/watcher": false
+  esbuild: false
+  workerd: false
 
 # インストール時にlockfileの中身も上のルールで検証する
 trustLockfile: false
@@ -24,3 +26,8 @@ savePrefix: ""
 
 # package.jsonのenginesに合わないNodeではインストールさせない
 engineStrict: true
+
+# 推移的依存の脆弱性対応。親パッケージが修正版を要求するようになったら消す
+overrides:
+  # wrangler > miniflare が固定している8.23.1に高リスクの脆弱性があるため
+  ws: 8.23.4

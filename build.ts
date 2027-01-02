@@ -27,6 +27,7 @@ rmSync(out, { recursive: true, force: true })
 copy("assets/static", `${out}/static`)
 copy("assets/styles/main.css", `${out}/styles/main.css`)
 copy("assets/_redirects", `${out}/_redirects`)
+copy("assets/_headers", `${out}/_headers`)
 copy(".build/tailwind.css", `${out}/styles/tailwind.css`)
 
 for (const [from, to] of vendor) {

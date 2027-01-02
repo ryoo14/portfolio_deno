@@ -12,6 +12,7 @@
     "compile": "tsc -p tsconfig.build.json",
     "css": "tailwindcss -i input.css -o .build/tailwind.css",
     "start": "node .build/serve.js",
+    "preview": "wrangler dev",
     "gen-report": "node gen-report.ts",
     "typecheck": "tsc --noEmit"
   },
@@ -26,6 +27,7 @@
     "htmx.org": "2.0.11",
     "marked": "18.4.2",
     "tailwindcss": "4.3.5",
-    "typescript": "7.1.2"
+    "typescript": "7.1.2",
+    "wrangler": "4.176.0"
   }
 }
