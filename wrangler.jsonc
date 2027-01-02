@@ -11,5 +11,7 @@
   // https://portfolio.<account>.workers.dev, used to check the site before the switch
   "workers_dev": true,
   "preview_urls": false,
+  // Cloudflare creates the DNS records and the certificate for this domain
+  "routes": [{ "pattern": "ryoo.cc", "custom_domain": true }],
   "send_metrics": false
 }
